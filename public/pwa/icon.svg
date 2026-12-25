@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="felt" x2=".8" y2="1">
+      <stop stop-color="#8276aa"/><stop offset="1" stop-color="#393458"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#felt)"/>
+  <g transform="rotate(-17 250 350)">
+    <rect x="130" y="120" width="180" height="254" rx="21" fill="#e8bd78"/>
+    <path d="M160 145l16 23-16 23-16-23z" fill="#864236"/>
+  </g>
+  <g transform="rotate(12 280 250)">
+    <rect x="173" y="114" width="199" height="275" rx="22" fill="#292341" opacity=".26"/>
+    <rect x="176" y="106" width="199" height="275" rx="22" fill="#fff8e7"/>
+    <rect x="186" y="116" width="179" height="255" rx="15" stroke="#c39755" stroke-width="3" fill="none"/>
+    <path fill="#413b65" d="M276 164c-14 27-69 54-69 91 0 37 43 46 62 18-3 22-10 33-24 44h62c-14-11-21-22-24-44 19 28 62 19 62-18 0-37-55-64-69-91Z"/>
+    <path fill="#ecc780" d="m247 225 16 12 13-23 13 23 16-12-7 32h-44z"/>
+  </g>
+</svg>
