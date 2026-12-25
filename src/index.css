@@ -110,7 +110,7 @@ button:active:not(:disabled) {
 /* 旋转容器：fixed 铺满屏幕，rotate(90deg) translateY(-100%) 恰好覆盖视口；
    transform 使其后代的 position:fixed（弹窗/动画遮罩）以本容器为包含块，自动跟随旋转 */
 .ddz-rotate-root {
-  position: fixed;
+  position: relative;
   top: 0;
   left: 0;
   transform-origin: top left;

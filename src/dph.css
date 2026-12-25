@@ -201,3 +201,26 @@
 @media (pointer: coarse) {
   body, .dph-home *, .dph-table .font-main, .dph-table .font-display, .dph-table .font-body { font-family: system-ui, sans-serif !important; }
 }
+
+/* The safe-area padding is measured before fitting or rotating the table. */
+@media (pointer: coarse) {
+  .ddz-viewport {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+             env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    background: #10131f;
+  }
+  .dph-home { padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+             env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+}
+/* Opponents occupy the sides. Use the center for actions instead of stacking
+   the two areas and pushing the hand below the bottom of the design canvas. */
+.ddz-fit .dph-table { height: 100%; }
+.ddz-fit .dph-table-toolbar, .ddz-fit .dph-hand-tray { flex: none; }
+.ddz-fit .dph-table-surface { min-height: 0; }
+.ddz-fit .ddz-opponents { position: absolute; inset: 0; }
+.ddz-fit .ddz-waiting { display: none; }
+.ddz-fit .ddz-actions { margin-top: auto; align-self: center; max-width: 65%; padding-bottom: 14px; }
+.ddz-fit .ddz-actions > [data-play-area-seat]:empty { display: none; }

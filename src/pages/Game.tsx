@@ -236,7 +236,7 @@ export default function Game() {
   const coarse = useDeviceStore((s) => s.coarse);
   const availW = useDeviceStore((s) => s.availW);
   const availH = useDeviceStore((s) => s.availH);
-  const compact = coarse && availH < 560;
+  const compact = coarse && (availH < 800 || availW < 1050);
   let fitScale = 1;
   let fitX = 0;
   let fitY = 0;
@@ -402,7 +402,7 @@ export default function Game() {
         />
 
         {/* AI 座位区 + 出牌区 */}
-        <div className="flex justify-between items-start px-8 pt-4 z-10">
+        <div className="ddz-opponents flex justify-between items-start px-8 pt-4 z-10">
           {/* 上家 - 左上 */}
           <div className="flex flex-col items-center gap-1.5 relative">
             <PlayerSeat
@@ -484,7 +484,7 @@ export default function Game() {
         </div>
 
         {/* 中央区域 */}
-        <div className="flex-1 flex items-center justify-center">
+        <div className="ddz-waiting flex-1 flex items-center justify-center">
           <div className={cn(
             'text-sm font-body opacity-30',
             isLight ? 'text-white/60' : 'text-ivory/20',
@@ -492,7 +492,7 @@ export default function Game() {
         </div>
 
         {/* 玩家出牌区 + 操作区 */}
-        <div className="flex flex-col items-center gap-2 pb-2 z-30 min-h-[60px]">
+        <div className="ddz-actions flex flex-col items-center gap-2 pb-2 z-30 min-h-[60px]">
           <SeatPlayArea
             gameId={state.gameId} seat={mySeat}
             suspended={suspendTablePlays}

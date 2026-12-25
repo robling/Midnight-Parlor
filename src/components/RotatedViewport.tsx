@@ -1,7 +1,7 @@
-// 竖屏手机旋转视口 —— 将整个应用旋转 90° 横置展示
+// 竖屏手机旋转视口 —— 仅将牌桌旋转 90° 横置展示
 // 仅针对「竖屏 + 触屏 + 手机尺寸」（最小边 < 768）启用；
 // PC（非触屏）与平板（最小边 ≥ 768）完全不受影响。
-import { useLayoutEffect } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useDeviceStore } from '@/store/deviceStore';
 
@@ -14,8 +14,11 @@ function readSize(): { w: number; h: number } {
   return { w: window.innerWidth, h: window.innerHeight };
 }
 
-function computeViewport(table: boolean) {
-  const { w, h } = readSize();
+function computeViewport(table: boolean, frame: HTMLDivElement) {
+  const size = readSize();
+  const css = getComputedStyle(frame);
+  const w = Math.max(1, size.w - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight));
+  const h = Math.max(1, size.h - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom));
   const coarse = window.matchMedia('(pointer: coarse)').matches;
   const rotated = table && h > w && coarse && Math.min(w, h) < 768;
   return {
@@ -27,16 +30,20 @@ function computeViewport(table: boolean) {
 }
 
 export default function RotatedViewport({ children }: { children: React.ReactNode }) {
+  const frame = useRef<HTMLDivElement>(null);
   const { pathname } = useLocation();
   const table = pathname === '/game';
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
     const apply = () => {
-      const size = computeViewport(table);
+      if (!frame.current) return;
+      const size = computeViewport(table, frame.current);
       useDeviceStore.setState(size);
       document.body.classList.toggle('ddz-rotated', size.rotated);
     };
     apply();
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(apply);
+    if (frame.current) observer?.observe(frame.current);
     const vv = window.visualViewport;
     const onResize = () => apply();
     window.addEventListener('resize', onResize);
@@ -47,6 +54,7 @@ export default function RotatedViewport({ children }: { children: React.ReactNod
       vv.addEventListener('scroll', onResize);
     }
     return () => {
+      observer?.disconnect();
       window.removeEventListener('resize', onResize);
       window.removeEventListener('orientationchange', onResize);
       if (vv) {
@@ -62,6 +70,12 @@ export default function RotatedViewport({ children }: { children: React.ReactNod
   const availH = useDeviceStore((s) => s.availH);
 
   // Keep the router tree mounted when Safari switches orientation.
-  return <div className={rotated ? 'ddz-rotate-root' : undefined}
-    style={rotated ? { width: availW, height: availH } : undefined}>{children}</div>;
+  return (
+    <div ref={frame} className={table ? 'ddz-viewport' : undefined}>
+      <div className={rotated ? 'ddz-rotate-root' : undefined}
+        style={rotated ? { width: availW, height: availH } : undefined}>
+        {children}
+      </div>
+    </div>
+  );
 }
