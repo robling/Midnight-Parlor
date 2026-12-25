@@ -96,6 +96,7 @@ class SoundManager {
       const match = path.replace(/\\/g, '/').match(/Taiwan\/(Man|Woman)\/(.+)\.ogg$/i);
       if (match) this.taiwanVoices[match[1].toLowerCase() as Gender][match[2].toLowerCase()] = url;
     }
+    if (navigator.maxTouchPoints > 0 || matchMedia("(pointer: coarse)").matches) return;
     // 预加载较长特效音（炸弹/王炸的爆炸声），消除首次播放时的网络/磁盘加载延迟导致的无声或卡顿
     for (const k of ['bomb', 'longbomb', 'plane', 'chupai', 'fapai', 'double']) {
       const u = this.effects[k];

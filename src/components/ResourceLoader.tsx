@@ -26,6 +26,12 @@ function collectAudioUrls(): string[] {
 }
 
 export default function ResourceLoader({ children }: ResourceLoaderProps) {
+  // Touch devices play sounds on demand. Avoid creating hundreds of audio elements before first paint.
+  if (navigator.maxTouchPoints > 0 || matchMedia('(pointer: coarse)').matches) return <>{children}</>;
+  return <DesktopLoader>{children}</DesktopLoader>;
+}
+
+function DesktopLoader({ children }: ResourceLoaderProps) {
   const [progress, setProgress] = useState(0);
   const [total, setTotal] = useState(0);
   const [loaded, setLoaded] = useState(0);

@@ -47,8 +47,8 @@ export default function App() {
 
   return (
     <ResourceLoader>
-      <RotatedViewport>
-        <Router>
+      <Router>
+        <RotatedViewport>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/personalization" element={<Appearance />} />
@@ -57,8 +57,8 @@ export default function App() {
             <Route path="/lobby" element={<Lobby />} />
             <Route path="/room/:roomId" element={<Room />} />
           </Routes>
-        </Router>
-      </RotatedViewport>
+        </RotatedViewport>
+      </Router>
     </ResourceLoader>
   );
 }
